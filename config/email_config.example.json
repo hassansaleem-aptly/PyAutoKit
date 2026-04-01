@@ -1,0 +1,16 @@
+{
+  "email": "your@gmail.com",
+  "password": "your_app_password",
+  "imap_server": "imap.gmail.com",
+  "imap_port": 993,
+  "rules": [
+    { "keyword": "invoice",    "folder": "Invoices" },
+    { "keyword": "receipt",    "folder": "Invoices" },
+    { "keyword": "newsletter", "folder": "Newsletters" },
+    { "keyword": "meeting",    "folder": "Meetings" },
+    { "keyword": "calendar",   "folder": "Meetings" },
+    { "keyword": "support",    "folder": "Support" },
+    { "keyword": "promo",      "folder": "Promotions" },
+    { "keyword": "sale",       "folder": "Promotions" }
+  ]
+}

@@ -1,0 +1,18 @@
+PyAutoKit
+Copyright 2026 Hassan Saleem (github.com/hassansaleem-aptly)
+
+Licensed under the MIT License.
+
+---
+
+PyAutoKit uses the following open-source libraries:
+
+- pdfplumber (Jeremy Singer-Vine) — MIT — https://github.com/jsvine/pdfplumber
+- FastAPI (Sebastián Ramírez) — MIT — https://github.com/tiangolo/fastapi
+- APScheduler (Alex Grönholm) — MIT — https://github.com/agronholm/apscheduler
+- Typer (Sebastián Ramírez) — MIT — https://github.com/tiangolo/typer
+- Rich (Will McGuire) — MIT — https://github.com/Textualize/rich
+- notion-client (Ramnes) — MIT — https://github.com/ramnes/notion-sdk-py
+- gspread (Anton Burnashev) — MIT — https://github.com/burnash/gspread
+
+All third-party code is used in accordance with their respective licenses.

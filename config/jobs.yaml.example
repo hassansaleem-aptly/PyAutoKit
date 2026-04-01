@@ -1,0 +1,26 @@
+# =============================================================
+# PyAutoKit — Scheduler Jobs Configuration
+# Author: Hassan Saleem (github.com/hassansaleem-aptly)
+#
+# Copy to config/jobs.yaml and adjust to your needs.
+# Run with: pak scheduler start --jobs config/jobs.yaml
+# =============================================================
+
+jobs:
+
+  # Sort inbox every 30 minutes
+  - name: inbox-cleanup
+    module: email
+    action: sort
+    schedule:
+      type: interval
+      minutes: 30
+
+  # Sync Notion DB to Google Sheets every day at 08:00 UTC
+  - name: notion-daily-sync
+    module: notion
+    action: sync
+    schedule:
+      type: cron
+      hour: "8"
+      minute: "0"

@@ -1,0 +1,24 @@
+# =============================================================
+# PyAutoKit — Dependency Review
+# Scans changed deps in PRs for known vulnerabilities
+# Author: Hassan Saleem (github.com/hassansaleem-aptly)
+# =============================================================
+
+name: Dependency Review
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: always

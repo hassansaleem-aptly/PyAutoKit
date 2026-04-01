@@ -1,0 +1,58 @@
+# =============================================================
+# PyAutoKit — docker-compose
+# Author: Hassan Saleem (github.com/hassansaleem-aptly)
+#
+# Services:
+#   api        — FastAPI REST server        (port 8000)
+#   scheduler  — APScheduler job runner
+#
+# Usage:
+#   docker compose up api          # API only
+#   docker compose up              # API + scheduler
+# =============================================================
+
+version: "3.9"
+
+services:
+
+  # ── REST API ──────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: pyautokit:latest
+    container_name: pyautokit-api
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./config:/app/config:ro
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # ── Scheduler ─────────────────────────────────────────────
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: pyautokit:latest
+    container_name: pyautokit-scheduler
+    env_file: .env
+    volumes:
+      - ./config:/app/config:ro
+    command: ["python", "-m", "pyautokit.cli", "scheduler", "start",
+              "--jobs", "/app/config/jobs.yaml"]
+    depends_on:
+      - api
+    restart: unless-stopped
+
+networks:
+  default:
+    name: pyautokit-net
